@@ -1,0 +1,10 @@
+<% content_for :title, "Edit #{@task.title}" %>
+
+<section class="form-card stack">
+  <div>
+    <p class="page-subtitle"><%= @todo_list.title %></p>
+    <h1 class="form-title">Edit Task</h1>
+  </div>
+
+  <%= render "form", todo_list: @todo_list, task: @task %>
+</section>

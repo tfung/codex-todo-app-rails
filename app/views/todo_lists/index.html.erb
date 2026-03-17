@@ -1,0 +1,48 @@
+<% content_for :title, "Todo Lists" %>
+
+<section class="page-header stack">
+  <div class="page-title-row">
+    <div>
+      <p class="page-subtitle">Rails practice project</p>
+      <h1 class="page-title">Todo Lists</h1>
+    </div>
+    <%= link_to "New list", new_todo_list_path, class: "button" %>
+  </div>
+
+  <p class="muted">Create lists, track active work, and spot overdue items quickly.</p>
+</section>
+
+<% if @todo_lists.any? %>
+  <section class="grid list-grid">
+    <% @todo_lists.each do |todo_list| %>
+      <article class="section-card stack">
+        <div class="list-header">
+          <div>
+            <h2 class="section-title"><%= todo_list.title %></h2>
+            <% if todo_list.description.present? %>
+              <p class="description-preview muted"><%= truncate(todo_list.description, length: 100) %></p>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <span class="stat-pill">Total tasks: <%= todo_list.tasks.size %></span>
+          <span class="stat-pill">Incomplete tasks: <%= todo_list.incomplete_tasks_count %></span>
+        </div>
+
+        <div class="action-row">
+          <%= link_to "Open list", todo_list_path(todo_list), class: "button" %>
+          <%= link_to "Edit", edit_todo_list_path(todo_list), class: "button-secondary" %>
+        </div>
+      </article>
+    <% end %>
+  </section>
+<% else %>
+  <section class="empty-state stack">
+    <h2 class="section-title">No lists yet</h2>
+    <p class="muted">Create your first todo list to start managing tasks.</p>
+    <div>
+      <%= link_to "Create a list", new_todo_list_path, class: "button" %>
+    </div>
+  </section>
+<% end %>

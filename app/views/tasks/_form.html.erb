@@ -1,0 +1,46 @@
+<%= form_with(model: [todo_list, task], class: "stack") do |form| %>
+  <% if task.errors.any? %>
+    <div class="error-box">
+      <strong><%= pluralize(task.errors.count, "error") %> prevented this task from being saved:</strong>
+      <ul>
+        <% task.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title %>
+    <%= form.text_field :title, autofocus: true, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :priority %>
+    <%= form.select :priority, Task.priorities.keys.map { |priority| [priority.humanize, priority] } %>
+  </div>
+
+  <div class="field">
+    <%= form.label :due_date %>
+    <%= form.date_field :due_date %>
+  </div>
+
+  <div class="field">
+    <%= form.label :notes %>
+    <%= form.text_area :notes %>
+  </div>
+
+  <% if task.persisted? %>
+    <div class="field">
+      <label>
+        <%= form.check_box :completed %>
+        Completed
+      </label>
+    </div>
+  <% end %>
+
+  <div class="action-row">
+    <%= form.submit class: "button" %>
+    <%= link_to "Cancel", todo_list_path(todo_list), class: "button-secondary" %>
+  </div>
+<% end %>

@@ -1,0 +1,28 @@
+<%= form_with(model: todo_list, class: "stack") do |form| %>
+  <% if todo_list.errors.any? %>
+    <div class="error-box">
+      <strong><%= pluralize(todo_list.errors.count, "error") %> prevented this list from being saved:</strong>
+      <ul>
+        <% todo_list.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title %>
+    <%= form.text_field :title, autofocus: true, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description %>
+    <%= form.text_area :description %>
+    <p class="field-hint">Optional notes to describe what belongs in this list.</p>
+  </div>
+
+  <div class="action-row">
+    <%= form.submit class: "button" %>
+    <%= link_to "Cancel", todo_list.persisted? ? todo_list_path(todo_list) : todo_lists_path, class: "button-secondary" %>
+  </div>
+<% end %>

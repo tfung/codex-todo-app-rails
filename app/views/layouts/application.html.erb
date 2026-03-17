@@ -24,6 +24,12 @@
   </head>
 
   <body>
-    <%= yield %>
+    <main class="page-shell">
+      <% flash.each do |type, message| %>
+        <div class="flash flash-<%= type %>"><%= message %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
   </body>
 </html>

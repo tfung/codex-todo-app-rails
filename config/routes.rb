@@ -9,6 +9,11 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  root "todo_lists#index"
+
+  resources :todo_lists do
+    resources :tasks, except: :index do
+      patch :toggle, on: :member
+    end
+  end
 end

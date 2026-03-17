@@ -1,0 +1,110 @@
+<% content_for :title, @todo_list.title %>
+
+<section class="page-header stack">
+  <div class="page-title-row">
+    <div>
+      <p class="page-subtitle">Todo list</p>
+      <h1 class="page-title"><%= @todo_list.title %></h1>
+    </div>
+    <div class="action-row">
+      <%= link_to "Add task", new_todo_list_task_path(@todo_list), class: "button" %>
+      <%= link_to "Edit list", edit_todo_list_path(@todo_list), class: "button-secondary" %>
+      <%= button_to "Delete list", todo_list_path(@todo_list), method: :delete, class: "button-danger", form: { data: { turbo_confirm: "Delete this list and all its tasks?" } } %>
+    </div>
+  </div>
+
+  <% if @todo_list.description.present? %>
+    <p><%= @todo_list.description %></p>
+  <% end %>
+
+  <div class="stats-row">
+    <span class="stat-pill">Total tasks: <%= @todo_list.tasks.count %></span>
+    <span class="stat-pill">Remaining: <%= @todo_list.incomplete_tasks_count %></span>
+    <span class="stat-pill">Completed: <%= @todo_list.completed_tasks_count %></span>
+    <span class="stat-pill">Overdue: <%= @todo_list.overdue_tasks_count %></span>
+  </div>
+
+  <div class="action-row">
+    <%= link_to "Back to lists", todo_lists_path, class: "button-secondary" %>
+  </div>
+</section>
+
+<section class="section-card stack">
+  <div class="page-title-row">
+    <h2 class="section-title">Active Tasks</h2>
+    <span class="stat-pill"><%= @active_tasks.count %> active</span>
+  </div>
+
+  <% if @active_tasks.any? %>
+    <div class="task-list">
+      <% @active_tasks.each do |task| %>
+        <article class="task-card <%= "is-overdue" if task.overdue? %>">
+          <div class="page-title-row">
+            <h3 class="task-title"><%= task.title %></h3>
+            <div class="task-meta">
+              <span class="badge"><%= task.priority.humanize %> priority</span>
+              <% if task.due_date.present? %>
+                <span class="badge">Due <%= task.due_date.to_fs(:long) %></span>
+              <% else %>
+                <span class="badge">No due date</span>
+              <% end %>
+              <% if task.overdue? %>
+                <span class="badge badge-overdue">Overdue</span>
+              <% end %>
+            </div>
+          </div>
+
+          <% if task.notes.present? %>
+            <p class="task-notes"><%= task.notes %></p>
+          <% end %>
+
+          <div class="task-actions">
+            <%= button_to "Mark complete", toggle_todo_list_task_path(@todo_list, task), method: :patch, class: "button" %>
+            <%= link_to "Edit", edit_todo_list_task_path(@todo_list, task), class: "button-secondary" %>
+            <%= button_to "Delete", todo_list_task_path(@todo_list, task), method: :delete, class: "button-danger", form: { data: { turbo_confirm: "Delete this task?" } } %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="muted">No active tasks in this list.</p>
+  <% end %>
+</section>
+
+<section class="section-card stack">
+  <div class="page-title-row">
+    <h2 class="section-title">Completed Tasks</h2>
+    <span class="stat-pill"><%= @completed_tasks.count %> completed</span>
+  </div>
+
+  <% if @completed_tasks.any? %>
+    <div class="task-list">
+      <% @completed_tasks.each do |task| %>
+        <article class="task-card is-complete">
+          <div class="page-title-row">
+            <h3 class="task-title is-complete"><%= task.title %></h3>
+            <div class="task-meta">
+              <span class="badge badge-complete">Completed</span>
+              <span class="badge"><%= task.priority.humanize %> priority</span>
+              <% if task.due_date.present? %>
+                <span class="badge">Due <%= task.due_date.to_fs(:long) %></span>
+              <% end %>
+            </div>
+          </div>
+
+          <% if task.notes.present? %>
+            <p class="task-notes muted"><%= task.notes %></p>
+          <% end %>
+
+          <div class="task-actions">
+            <%= button_to "Mark active", toggle_todo_list_task_path(@todo_list, task), method: :patch, class: "button-secondary" %>
+            <%= link_to "Edit", edit_todo_list_task_path(@todo_list, task), class: "button-secondary" %>
+            <%= button_to "Delete", todo_list_task_path(@todo_list, task), method: :delete, class: "button-danger", form: { data: { turbo_confirm: "Delete this task?" } } %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="muted">Completed tasks will appear here.</p>
+  <% end %>
+</section>
